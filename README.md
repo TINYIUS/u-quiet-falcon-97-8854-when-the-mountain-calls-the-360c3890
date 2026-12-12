@@ -8,11 +8,12 @@ A make.fun entry for `u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c389
 
 ## The game
 
-One adventurer (`@`) crosses a seeded mountain pass of nine connected regions, one keyboard turn at a time. Each seed sets a single quest: recover a relic, break a curse, or drive out a beast. A true clue points the way, the gear you find gets you past the danger — a Warm Cloak against the snow, an Iron Key for the locked gates, a Silver Blade for the beast — and the pass changes when you turn back through it. Death ends the run.
+One adventurer (`@`) crosses a seeded mountain pass of nine connected regions, one keyboard turn at a time. Each seed sets a single quest: recover a relic, break a curse, or drive out a beast. A true clue points the way, the gear you find gets you past the danger — a Warm Cloak against the snow, an Iron Key for the locked High Peak gates, a Silver Blade for the beast, a Climbing Rope for the ridges — and the pass changes when you turn back through it: night falls, rockfall rubbles the old trails and buries a gate, the stream floods, and wolf packs prowl the way home. Death ends the run; survival is graded S/A/B/C.
 
-- **Move**: arrows / WASD / HJKL · **Wait**: Space / `.` · **Drink herb**: P · **Confirm**: Enter · **Pause**: Esc
-- **Tactics**: bump to fight; wolves hunt within 5 tiles and slip on streams; trolls hit hard; the beast takes 2 damage without the blade, 9 with it.
-- **Seeds**: `?seed=` picks the mountain; every seed has its own quest, clue and gear placement.
+- **Move / aim**: arrows / WASD / HJKL · **Wait**: Space / `.` · **Drink herb**: P · **Confirm**: Enter · **Pause / cancel aim**: Esc
+- **Tactics**: bump to fight (4 damage bare-handed, 7 with the blade — 9 against the Beast, whose hide turns bare fists to 2; the blade also chops pines). **F** then a direction throws a stone — 3 damage, or a noise that draws wolves off. **V** then a direction shoves a foe — into the stream to stun it, into deep snow to slow it, into rock to slam it. **G** braces: half damage this turn, +3 on your next strike. Bump a ridge wall with the rope to climb over it (the High Peak's ridges are sheer — key or nothing).
+- **The pass fights back**: wolves hunt in packs and bite harder when they flank you; crows snatch a herb and flee — kill the crow to win it back; trolls club you backwards every other turn; the Grey Beast paws the ground and charges in a straight line — sidestep, brace, or bait it into the rock. Deep snow slows everything without a cloak, beasts included. Waystones heal once; cairns hide supplies.
+- **Seeds**: `?seed=` picks the mountain; every seed has its own quest, clue and gear placement. The whole pass is always in view — your lantern only brightens what is near.
 
 ## Play it
 

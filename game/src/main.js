@@ -1,6 +1,7 @@
 // Boot and the one loop: a turn-based game, so the loop only repaints — every key press is
 // one turn, handled at once. The game moves between four screens: title, play, paused and
-// game over. A fresh world is built for each climb from the seed.
+// game over. A fresh world is built for each climb from the seed. F (throw) and V (shove)
+// arm an aim; the next direction key looses it, Esc cancels.
 //
 // ?seed=N fixes the pass. ?shot=cover|encounter|return|end (with &seed=N) stages that scene
 // instead of running the loop, paints it twice and sets window.__shotReady for a screenshot.
@@ -22,6 +23,7 @@ const renderer = createRenderer(canvas);
 
 let screen = SCREEN_TITLE;
 let world = buildWorld();
+let aim = null; // 'throw' | 'shove' | null: the next direction key looses it
 
 // The world the page exposes for a quick check in the console: window.__game.world.state.
 window.__game = {
@@ -58,16 +60,43 @@ function runGame() {
   createInput({
     onMove(dx, dy) {
       if (screen !== SCREEN_PLAY) return;
-      world.step(dx, dy);
+      if (aim === 'throw') {
+        aim = null;
+        if (world.throwStone(dx, dy) === 0) announce('No stones left to throw.');
+      } else if (aim === 'shove') {
+        aim = null;
+        if (world.shove(dx, dy) === 0) announce('Nothing beside you to shove that way.');
+      } else {
+        world.step(dx, dy);
+      }
+      afterTurn();
+    },
+    onAim(kind) {
+      if (screen !== SCREEN_PLAY) return;
+      if (kind === 'throw' && world.state.player.stones <= 0) {
+        announce('No stones left. Scree country and cairns hold more.');
+        return;
+      }
+      aim = kind;
+      announce(kind === 'throw'
+        ? 'Throw a stone: pick a direction. A stone that lands empty draws wolves.'
+        : 'Shove: pick a direction. Streams stun, rock slams.');
+    },
+    onBrace() {
+      if (screen !== SCREEN_PLAY) return;
+      aim = null;
+      world.brace();
       afterTurn();
     },
     onWait() {
       if (screen !== SCREEN_PLAY) return;
+      aim = null;
       world.step(0, 0);
       afterTurn();
     },
     onDrink() {
       if (screen !== SCREEN_PLAY) return;
+      aim = null;
       if (world.drink()) afterTurn();
       else announce('Nothing to drink — no herbs, or already hale.');
     },
@@ -75,6 +104,11 @@ function runGame() {
       if (screen === SCREEN_TITLE || screen === SCREEN_OVER) startGame();
     },
     onPause() {
+      if (aim !== null) {
+        aim = null;
+        announce('Aim cancelled.');
+        return;
+      }
       if (screen === SCREEN_PLAY) {
         screen = SCREEN_PAUSED;
         announce('Paused.');
@@ -96,6 +130,7 @@ function runGame() {
 
   function startGame() {
     world = buildWorld();
+    aim = null;
     screen = SCREEN_PLAY;
     announce(`Playing. Quest: ${world.state.quest.name}.`);
     draw();
